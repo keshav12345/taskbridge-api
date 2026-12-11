@@ -1,4 +1,3 @@
-import type { Project } from "../../generated/prisma/client";
 import {
   createProjectInputSchema,
   projectIdentifierSchema,
@@ -6,6 +5,7 @@ import {
   type CreateProjectInput,
   type ProjectStatus,
 } from "../projects/project.dto";
+import type { Project } from "../projects/project.types";
 import type { ProjectRepositoryPort } from "../repositories/project.repository";
 
 export class ProjectService {

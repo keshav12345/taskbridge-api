@@ -1,10 +1,10 @@
 import {
   Prisma,
   type PrismaClient,
-  type Project,
   type ProjectStatus,
 } from "../../generated/prisma/client";
 import type { CreateProjectInput } from "../projects/project.dto";
+import type { Project } from "../projects/project.types";
 import { ProjectNotFoundError } from "../errors/project-not-found.error";
 
 export interface ProjectRepositoryPort {

@@ -1,5 +1,6 @@
 import { describe, expect, it, jest } from "@jest/globals";
-import type { Project } from "../../generated/prisma/client";
+import type { ProjectStatus } from "../projects/project.dto";
+import type { Project } from "../projects/project.types";
 import type { ProjectRepositoryPort } from "../repositories/project.repository";
 import { ProjectService } from "./project.service";
 
@@ -80,5 +81,28 @@ describe("ProjectService", () => {
     await expect(service.create("org-1", input)).rejects.toThrow();
 
     expect(repository.create).not.toHaveBeenCalled();
+  });
+
+  it("rejects blank identifiers before calling the repository", async () => {
+    const repository = createRepository();
+    const service = new ProjectService(repository);
+
+    await expect(service.getByTeam("team-1", "  ")).rejects.toThrow();
+    await expect(service.delete("  ", "org-1")).rejects.toThrow();
+
+    expect(repository.getByTeam).not.toHaveBeenCalled();
+    expect(repository.delete).not.toHaveBeenCalled();
+  });
+
+  it("rejects an unsupported status at runtime", async () => {
+    const repository = createRepository();
+    const service = new ProjectService(repository);
+    const invalidStatus = "UNKNOWN" as ProjectStatus;
+
+    await expect(
+      service.updateStatus("project-1", "org-1", invalidStatus),
+    ).rejects.toThrow();
+
+    expect(repository.updateStatus).not.toHaveBeenCalled();
   });
 });
