@@ -50,6 +50,30 @@ npm run prisma:migrate -- --name add_projects
 npm run prisma:generate
 ```
 
+## Project API
+
+The API is mounted under `/api`:
+
+| Method | Path | Success |
+| --- | --- | --- |
+| `POST` | `/api/projects` | `201 Created` |
+| `GET` | `/api/projects/:projectId` | `200 OK` |
+| `GET` | `/api/teams/:teamId/projects` | `200 OK` |
+| `PATCH` | `/api/projects/:projectId/status` | `200 OK` |
+| `DELETE` | `/api/projects/:projectId` | `204 No Content` |
+
+Supply a verified authentication middleware to `createApp`. It must set
+`request.auth` with `organisationId` and `userId` before project routes run.
+Project routes reject missing or malformed context with `401`; they never read
+tenant identity from request headers or bodies.
+The standalone server has no authentication provider configured, so protected
+project requests remain closed with `401` until a verified middleware is
+provided.
+
+Errors use a JSON `error` object containing a stable code, message and request
+ID. Validation errors use `400`, missing or out-of-organisation projects use
+`404`, and unexpected errors return a generic `500` message.
+
 ## Setup
 
 Install dependencies:

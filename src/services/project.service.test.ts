@@ -18,6 +18,7 @@ const project = {
 function createRepository(): ProjectRepositoryPort {
   return {
     create: jest.fn(async () => project),
+    getById: jest.fn(async () => project),
     updateStatus: jest.fn(async () => project),
     getByTeam: jest.fn(async () => [project]),
     delete: jest.fn(async () => undefined),
@@ -38,6 +39,17 @@ describe("ProjectService", () => {
       { name: "Migration work", teamId: "team-1" },
       "org-1",
     );
+  });
+
+  it("scopes project lookup by organisation", async () => {
+    const repository = createRepository();
+    const service = new ProjectService(repository);
+
+    await expect(service.getById("project-1", "org-1")).resolves.toEqual(
+      project,
+    );
+
+    expect(repository.getById).toHaveBeenCalledWith("project-1", "org-1");
   });
 
   it("scopes status updates by organisation", async () => {

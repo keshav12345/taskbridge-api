@@ -23,6 +23,21 @@ export class ProjectService {
     return this.repository.create(validatedInput, validatedOrganisationId);
   }
 
+  /** Retrieves a project only from the authenticated organisation. */
+  async getById(
+    projectId: string,
+    organisationId: string,
+  ): Promise<Project> {
+    const validatedProjectId = projectIdentifierSchema.parse(projectId);
+    const validatedOrganisationId =
+      projectIdentifierSchema.parse(organisationId);
+
+    return this.repository.getById(
+      validatedProjectId,
+      validatedOrganisationId,
+    );
+  }
+
   /** Updates a project's status without crossing organisation boundaries. */
   async updateStatus(
     projectId: string,

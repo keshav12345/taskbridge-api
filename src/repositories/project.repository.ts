@@ -9,6 +9,7 @@ import { ProjectNotFoundError } from "../errors/project-not-found.error";
 
 export interface ProjectRepositoryPort {
   create(input: CreateProjectInput, organisationId: string): Promise<Project>;
+  getById(projectId: string, organisationId: string): Promise<Project>;
   updateStatus(
     projectId: string,
     organisationId: string,
@@ -32,6 +33,21 @@ export class ProjectRepository implements ProjectRepositoryPort {
         organisationId,
       },
     });
+  }
+
+  async getById(
+    projectId: string,
+    organisationId: string,
+  ): Promise<Project> {
+    const project = await this.prisma.project.findFirst({
+      where: { id: projectId, organisationId },
+    });
+
+    if (!project) {
+      throw new ProjectNotFoundError();
+    }
+
+    return project;
   }
 
   async updateStatus(

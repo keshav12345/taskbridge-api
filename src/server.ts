@@ -1,17 +1,14 @@
-import express from "express";
+import { createApp } from "./app";
+import { prisma } from "./database/prisma";
+import { logger } from "./logging/logger";
+import { ProjectRepository } from "./repositories/project.repository";
+import { ProjectService } from "./services/project.service";
 
-const app = express();
 const port = process.env.PORT ?? 3000;
 
-app.use(express.json());
-
-app.get("/health", (_request, response) => {
-  response.status(200).json({
-    status: "ok",
-    service: "taskbridge-api",
-  });
-});
+const projectService = new ProjectService(new ProjectRepository(prisma));
+const app = createApp(projectService);
 
 app.listen(port, () => {
-  console.log(`TaskBridge API is running on port ${port}`);
+  logger.info("TaskBridge API is listening", { port });
 });

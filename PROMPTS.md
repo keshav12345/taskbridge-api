@@ -1,2 +1,4 @@
 - Request: "Generate a Project model and a Project service with create, update status, get by team, and delete functions. Use a database."
 - Implementation note: used the existing Prisma 7/SQLite database and kept organisation IDs in authenticated service context, not project input.
+- Request: "Create REST API routes/controllers for the Project service using the existing project structure. Add endpoints to create a project, get a project by ID, list projects by team, update project status, and delete a project. Ensure organisation isolation, input validation, proper HTTP status codes, and consistent error handling. Add Jest tests for all endpoints."
+- Implementation note: project routes require an upstream verified middleware to set `request.auth`; no header or body tenant fallback was added.
