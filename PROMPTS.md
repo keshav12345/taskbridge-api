@@ -1,0 +1,2 @@
+- Request: "Generate a Project model and a Project service with create, update status, get by team, and delete functions. Use a database."
+- Implementation note: used the existing Prisma 7/SQLite database and kept organisation IDs in authenticated service context, not project input.

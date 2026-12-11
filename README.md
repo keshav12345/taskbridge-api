@@ -35,6 +35,21 @@ All read, update and delete operations must enforce organisation-level
 tenant isolation. User and organisation details must come from the
 authenticated request context.
 
+## Projects
+
+Projects are stored in SQLite through Prisma. Each project has a team ID and
+an organisation ID; repository queries scope reads and mutations to the
+authenticated organisation. The `ProjectService` provides create, status
+update, team lookup and delete operations.
+
+After changing the Prisma schema, create/apply a local migration and refresh
+the generated client:
+
+```bash
+npm run prisma:migrate -- --name add_projects
+npm run prisma:generate
+```
+
 ## Setup
 
 Install dependencies:
